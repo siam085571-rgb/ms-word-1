@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WordStudio Pro</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="titlebar">
+  <div class="brand"><span class="logo">W</span><span>WordStudio <small>PRO</small></span></div>
+  <input id="docTitle" value="Untitled document" aria-label="Document title">
+  <span id="saveState">All changes saved</span>
+  <div class="actions">
+    <button id="newBtn">＋ New</button><button id="openBtn">Open</button>
+    <button id="saveBtn">Save to phone</button><button id="saveAsBtn">Save As</button><button class="blue" id="docxBtn">Export DOCX</button>
+    <button id="pdfBtn">PDF / Print</button>
+  </div>
+  <input id="fileInput" type="file" accept=".docx,.html,.htm,.txt,.rtf" hidden>
+</header>
+<nav class="tabs">
+  <button class="tab active" data-tab="home">Home</button>
+  <button class="tab" data-tab="insert">Insert</button>
+  <button class="tab" data-tab="layout">Layout</button>
+  <button class="tab" data-tab="references">References</button>
+  <button class="tab" data-tab="review">Review</button>
+  <button class="tab" data-tab="view">View</button>
+  <button class="tab" data-tab="file">File</button>
+</nav>
+<section class="ribbon">
+ <div class="ribbon-panel active" id="tab-home">
+  <div class="rgroup">
+   <div class="controls"><select id="fontFamily"><option>Arial</option><option>Calibri</option><option>Times New Roman</option><option>Georgia</option><option>Verdana</option><option>Tahoma</option><option>Courier New</option></select><select id="fontSize"><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option><option>14</option><option>16</option><option>18</option><option>20</option><option>24</option><option>28</option><option>32</option><option>36</option><option>48</option><option>72</option></select></div>
+   <div class="controls"><button data-cmd="bold"><b>B</b></button><button data-cmd="italic"><i>I</i></button><button data-cmd="underline"><u>U</u></button><button data-cmd="strikeThrough"><s>S</s></button><button data-cmd="superscript">x²</button><button data-cmd="subscript">x₂</button><label class="toolcolor">A<input id="fontColor" type="color" value="#222222"></label><label class="toolcolor">▰<input id="markColor" type="color" value="#fff176"></label></div>
+   <small>Font</small>
+  </div>
+  <div class="rgroup">
+   <div class="controls"><select id="styleSelect"><option value="p">Normal</option><option value="h1">Title / Heading 1</option><option value="h2">Heading 2</option><option value="h3">Heading 3</option><option value="blockquote">Quote</option><option value="pre">Code</option></select><button data-cmd="removeFormat">Clear</button></div>
+   <div class="controls"><button data-cmd="justifyLeft">☰</button><button data-cmd="justifyCenter">≡</button><button data-cmd="justifyRight">☷</button><button data-cmd="justifyFull">▤</button></div>
+   <div class="controls"><button data-cmd="insertUnorderedList">• Bullets</button><button data-cmd="insertOrderedList">1. Numbering</button><button data-cmd="outdent">⇤</button><button data-cmd="indent">⇥</button></div>
+   <small>Paragraph</small>
+  </div>
+  <div class="rgroup">
+   <div class="controls"><select id="lineHeight"><option value="1">Single</option><option value="1.15" selected>1.15</option><option value="1.5">1.5 lines</option><option value="2">Double</option></select><select id="paragraphSpace"><option value="0">No paragraph gap</option><option value="8" selected>8 pt after</option><option value="12">12 pt after</option><option value="18">18 pt after</option></select></div>
+   <div class="controls"><button data-cmd="undo">↶ Undo</button><button data-cmd="redo">↷ Redo</button><button id="copyFormat">Format Painter</button></div>
+   <small>Editing</small>
+  </div>
+ </div>
+ <div class="ribbon-panel" id="tab-insert">
+  <div class="rgroup"><div class="controls"><button id="insertImage">🖼 Picture</button><button id="insertTable">▦ Table</button><button id="insertLink">🔗 Link</button><button id="insertShape">◇ Shape</button></div><small>Illustrations</small></div>
+  <div class="rgroup"><div class="controls"><button id="insertPageBreak">Page Break</button><button id="insertHeader">Header</button><button id="insertFooter">Footer</button><button id="insertPageNumber">Page Number</button><button id="insertDate">Date & Time</button></div><small>Pages & Text</small></div>
+  <div class="rgroup"><div class="controls"><button id="insertToc">Table of Contents</button><button id="insertHr">Horizontal Rule</button></div><small>Document Elements</small></div>
+  <input id="imageInput" type="file" accept="image/*" hidden>
+ </div>
+ <div class="ribbon-panel" id="tab-layout">
+  <div class="rgroup"><div class="controls"><label>Paper <select id="paper"><option>A4</option><option>Letter</option><option>Legal</option></select></label><label>Orientation <select id="orientation"><option value="portrait">Portrait</option><option value="landscape">Landscape</option></select></label></div><small>Page Setup</small></div>
+  <div class="rgroup"><div class="controls"><label>Margins <select id="margins"><option value="normal">Normal</option><option value="narrow">Narrow</option><option value="wide">Wide</option><option value="custom">Custom</option></select></label><button id="columns">Two Columns</button></div><small>Layout</small></div>
+ </div>
+ <div class="ribbon-panel" id="tab-references">
+  <div class="rgroup"><div class="controls"><button id="addFootnote">Insert Footnote</button><button id="addCitation">Insert Citation</button><button id="addCaption">Insert Caption</button></div><small>References</small></div>
+ </div>
+ <div class="ribbon-panel" id="tab-review">
+  <div class="rgroup"><div class="controls"><button id="wordCount">Word Count</button><button id="find">Find</button><button id="replace">Replace</button><button id="spell">Spell Check: On</button></div><small>Proofing</small></div>
+  <div class="rgroup"><div class="controls"><button id="comment">Add Comment</button><button id="readMode">Read Aloud</button></div><small>Review</small></div>
+ </div>
+ <div class="ribbon-panel" id="tab-view">
+  <div class="rgroup"><div class="controls"><button id="zoomOut">−</button><b id="zoomLabel">100%</b><button id="zoomIn">＋</button><button id="focus">Focus Mode</button><button id="toggleNav">Navigation</button></div><small>View</small></div>
+ </div>
+ <div class="ribbon-panel" id="tab-file">
+  <div class="rgroup"><div class="controls"><button id="fileNew">New</button><button id="fileOpen">Open from device</button><button id="fileSave">Save to phone</button><button id="saveAsFileBtn">Save As</button><button id="fileExport">Export DOCX</button><button id="filePrint">Export PDF</button></div><small>File</small></div>
+  <div class="rgroup"><div class="controls"><button id="exportHtml">Download HTML</button><button id="exportTxt">Download TXT</button><button id="backupAll">Backup all documents</button><button id="restoreAll">Restore backup</button><input id="backupInput" type="file" accept=".json" hidden></div><small>Export & Backup</small></div>
+ </div>
+</section>
+<div class="workarea">
+ <aside id="sidebar" class="sidebar">
+  <div class="sidehead">Navigation <button id="closeNav">×</button></div>
+  <input id="navInput" placeholder="Find in document…">
+  <div id="outline" class="outline"><p class="muted">Headings will appear here.</p></div>
+  <div class="sidehead recenthead">Recent documents</div><div id="recent"></div>
+ </aside>
+ <main class="stage" id="stage">
+  <div class="ruler"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span></div>
+  <div class="paper" id="paperCanvas"><div class="page-header" contenteditable="true" data-placeholder="Click to add header"></div><article id="editor" contenteditable="true" spellcheck="true"><h1>Welcome to WordStudio Pro</h1><p>Your advanced online document editor. Start writing here.</p><p>Use the ribbon to format text, add tables and images, and organize your document.</p></article><div class="page-footer" contenteditable="true" data-placeholder="Click to add footer"></div></div>
+ </main>
+</div>
+<footer class="status"><span id="pageInfo">Page 1 of 1</span><span id="words">0 words</span><span id="chars">0 characters</span><span id="selectionInfo"></span><span class="grow"></span><span>WordStudio Pro</span></footer>
+<div id="toast"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/docx/8.5.0/docx.umd.min.js"></script>
+<script src="app.js"></script>
+</body></html>
